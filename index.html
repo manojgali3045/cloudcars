@@ -194,15 +194,18 @@ section{padding:84px 0}
    on .car-visual — the gradient stays underneath as a tint. */
 .car-visual{
   position:relative;height:200px;
-  background:var(--card-image,none),var(--card-tint);
+  background:
+    var(--card-image,none),
+    radial-gradient(70% 26% at 50% 94%,rgba(212,175,55,.14),transparent 70%),
+    var(--card-tint);
   background-size:cover;background-position:center;
   display:flex;align-items:flex-end;justify-content:center;
 }
 .car-visual svg{
-  width:78%;height:auto;opacity:.5;margin-bottom:18px;
+  width:78%;height:auto;opacity:.92;margin-bottom:14px;
   filter:drop-shadow(0 12px 20px rgba(0,0,0,.5));
 }
-.card-pearl{--card-tint:radial-gradient(120% 100% at 50% 0%,#c6ccd6,#3a3e47 70%)}
+.card-pearl{--card-tint:radial-gradient(120% 100% at 50% 0%,#8f97a5,#1e2128 72%)}
 .card-obsidian{--card-tint:radial-gradient(120% 100% at 50% 0%,#2a2a33,#0c0c10 70%)}
 .card-sapphire{--card-tint:radial-gradient(120% 100% at 50% 0%,#1c3a6e,#0a1226 70%)}
 .card-champagne{--card-tint:radial-gradient(120% 100% at 50% 0%,#8a713a,#241c0c 70%)}
@@ -235,16 +238,6 @@ section{padding:84px 0}
 }
 .car-book:hover{background:var(--wa);color:#04140a}
 .fleet-hint{margin-top:6px;text-align:center;color:var(--mist);font-size:.72rem;letter-spacing:.24em;text-transform:uppercase}
-
-/* ============ INSURANCE NOTE ============ */
-.assure-line{
-  margin-top:28px;padding:18px 22px;text-align:center;
-  border:1px solid var(--line);border-radius:12px;
-  background:linear-gradient(160deg,rgba(212,175,55,.10),transparent 60%);
-  color:var(--mist);font-size:.95rem;
-}
-.assure-line b{color:var(--paper);font-weight:600}
-.assure-line a{color:var(--gold-soft);text-decoration:underline;text-underline-offset:3px}
 
 /* ============ SECTION BG (reused by About) ============ */
 .cover{background:linear-gradient(180deg,var(--ink) 0%,var(--ink-2) 100%)}
@@ -369,7 +362,21 @@ footer{
       <article class="car-card reveal">
         <div class="car-visual card-pearl">
           <span class="car-flag">Flagship</span>
-          <svg viewBox="0 0 240 80" fill="none" aria-hidden="true"><path d="M16 62c-5 0-8-3-8-7 0-6 4-9 11-11l13-3 14-19c3-4 8-6 14-6h76c7 0 12 2 17 6l17 15 33 6c7 1 11 4 11 10 0 5-3 9-8 9H16Z" fill="#e8ebf0" opacity=".92"/><circle cx="60" cy="62" r="12" fill="#22242a" stroke="#9aa2ae" stroke-width="3"/><circle cx="182" cy="62" r="12" fill="#22242a" stroke="#9aa2ae" stroke-width="3"/></svg>
+          <!-- MPV silhouette: long one-box cabin, three side windows -->
+          <svg viewBox="0 0 240 84" fill="none" aria-hidden="true">
+            <defs><linearGradient id="g-innova" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f9"/><stop offset="1" stop-color="#b6bdc9"/></linearGradient></defs>
+            <ellipse cx="122" cy="77" rx="96" ry="4.5" fill="#000" opacity=".35"/>
+            <path d="M16 66 V50 Q16 41 26 38 L44 33 58 14 Q62 7 72 7 H168 Q177 7 183 13 L202 31 222 36 Q232 39 232 48 V66 H199 A15 15 0 0 0 169 66 H71 A15 15 0 0 0 41 66 Z" fill="url(#g-innova)"/>
+            <path d="M56 30 L66 15 Q69 12 74 12 H164 Q170 12 174 16 L189 30 Z" fill="#151b26" opacity=".92"/>
+            <path d="M100 12.5 V30 M136 12.5 V30" stroke="#dde1e8" stroke-width="4"/>
+            <path d="M32 38 H212" stroke="#ffffff" stroke-width="1.4" opacity=".35"/>
+            <rect x="18" y="41" width="12" height="5" rx="2.5" fill="#f6e7ae" opacity=".95"/>
+            <rect x="223" y="40" width="7" height="7" rx="2" fill="#e8cf7a" opacity=".8"/>
+            <circle cx="56" cy="62" r="12" fill="#14171c" stroke="#a7aeba" stroke-width="3"/>
+            <circle cx="56" cy="62" r="5.5" fill="none" stroke="#a7aeba" stroke-width="1.5" opacity=".65"/>
+            <circle cx="184" cy="62" r="12" fill="#14171c" stroke="#a7aeba" stroke-width="3"/>
+            <circle cx="184" cy="62" r="5.5" fill="none" stroke="#a7aeba" stroke-width="1.5" opacity=".65"/>
+          </svg>
         </div>
         <div class="car-body">
           <h3 class="car-name">Toyota Innova</h3>
@@ -382,7 +389,22 @@ footer{
       <article class="car-card reveal">
         <div class="car-visual card-obsidian">
           <span class="car-flag">Featured</span>
-          <svg viewBox="0 0 240 80" fill="none" aria-hidden="true"><path d="M18 62c-6 0-8-4-8-8 0-6 4-9 12-11l16-4 20-16c4-3 8-5 14-5h52c8 0 14 2 20 7l14 12 42 7c8 2 12 5 12 11 0 4-2 7-8 7H18Z" fill="#000" opacity=".85"/><circle cx="62" cy="62" r="12" fill="#0a0a0c" stroke="#3a3a44" stroke-width="3"/><circle cx="178" cy="62" r="12" fill="#0a0a0c" stroke="#3a3a44" stroke-width="3"/></svg>
+          <!-- SUV silhouette: tall upright stance, roof rails, high beltline -->
+          <svg viewBox="0 0 240 84" fill="none" aria-hidden="true">
+            <defs><linearGradient id="g-creta" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a46"/><stop offset="1" stop-color="#0e0e13"/></linearGradient></defs>
+            <ellipse cx="120" cy="77" rx="90" ry="4.5" fill="#000" opacity=".4"/>
+            <path d="M74 5 H150" stroke="#4a4a56" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M22 66 V47 Q22 39 31 36 L48 31 61 15 Q65 8 75 8 H148 Q157 8 163 14 L182 31 210 37 Q220 40 220 48 V66 H193 A15 15 0 0 0 163 66 H75 A15 15 0 0 0 45 66 Z" fill="url(#g-creta)"/>
+            <path d="M60 30 L69 15 Q72 12 77 12 H146 Q152 12 156 16 L169 30 Z" fill="#2b3543" opacity=".88"/>
+            <path d="M108 12.5 V30 M138 12.5 V30" stroke="#22222b" stroke-width="4"/>
+            <path d="M34 37 H204" stroke="#d4af37" stroke-width="1.2" opacity=".3"/>
+            <rect x="24" y="40" width="12" height="5" rx="2.5" fill="#f6e7ae" opacity=".95"/>
+            <rect x="211" y="40" width="7" height="7" rx="2" fill="#e8cf7a" opacity=".8"/>
+            <circle cx="60" cy="62" r="12" fill="#0a0a0c" stroke="#5a5a68" stroke-width="3"/>
+            <circle cx="60" cy="62" r="5.5" fill="none" stroke="#5a5a68" stroke-width="1.5" opacity=".65"/>
+            <circle cx="178" cy="62" r="12" fill="#0a0a0c" stroke="#5a5a68" stroke-width="3"/>
+            <circle cx="178" cy="62" r="5.5" fill="none" stroke="#5a5a68" stroke-width="1.5" opacity=".65"/>
+          </svg>
         </div>
         <div class="car-body">
           <h3 class="car-name">Black Creta Knight</h3>
@@ -394,7 +416,21 @@ footer{
 
       <article class="car-card reveal">
         <div class="car-visual card-sapphire">
-          <svg viewBox="0 0 240 80" fill="none" aria-hidden="true"><path d="M16 62c-5 0-7-3-7-7 0-6 4-9 11-11l14-3 16-17c4-4 9-6 15-6h64c7 0 12 2 17 6l16 14 36 6c7 2 11 5 11 11 0 4-2 7-7 7H16Z" fill="#0d1c3d" opacity=".9"/><circle cx="60" cy="62" r="12" fill="#0a1226" stroke="#2c4a80" stroke-width="3"/><circle cx="180" cy="62" r="12" fill="#0a1226" stroke="#2c4a80" stroke-width="3"/></svg>
+          <!-- Family MPV silhouette: raked front, long three-row glasshouse -->
+          <svg viewBox="0 0 240 84" fill="none" aria-hidden="true">
+            <defs><linearGradient id="g-carens" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b4f92"/><stop offset="1" stop-color="#0c1830"/></linearGradient></defs>
+            <ellipse cx="122" cy="77" rx="96" ry="4.5" fill="#000" opacity=".38"/>
+            <path d="M18 66 V49 Q18 41 27 38 L46 33 62 13 Q66 6 76 6 H160 Q170 6 176 12 L196 30 220 35 Q230 38 230 47 V66 H197 A15 15 0 0 0 167 66 H73 A15 15 0 0 0 43 66 Z" fill="url(#g-carens)"/>
+            <path d="M60 29 L70 13 Q73 10 78 10 H158 Q164 10 168 14 L184 29 Z" fill="#0d1526" opacity=".92"/>
+            <path d="M102 10.5 V29 M132 10.5 V29 M158 10.5 V29" stroke="#1e3a6b" stroke-width="4"/>
+            <path d="M32 37 H212" stroke="#7fa3dd" stroke-width="1.2" opacity=".35"/>
+            <rect x="20" y="40" width="12" height="5" rx="2.5" fill="#f6e7ae" opacity=".95"/>
+            <rect x="221" y="39" width="7" height="7" rx="2" fill="#e8cf7a" opacity=".8"/>
+            <circle cx="58" cy="62" r="12" fill="#0a1226" stroke="#3c5c96" stroke-width="3"/>
+            <circle cx="58" cy="62" r="5.5" fill="none" stroke="#3c5c96" stroke-width="1.5" opacity=".65"/>
+            <circle cx="182" cy="62" r="12" fill="#0a1226" stroke="#3c5c96" stroke-width="3"/>
+            <circle cx="182" cy="62" r="5.5" fill="none" stroke="#3c5c96" stroke-width="1.5" opacity=".65"/>
+          </svg>
         </div>
         <div class="car-body">
           <h3 class="car-name">Kia Carens</h3>
@@ -406,7 +442,22 @@ footer{
 
       <article class="car-card reveal">
         <div class="car-visual card-champagne">
-          <svg viewBox="0 0 240 80" fill="none" aria-hidden="true"><path d="M20 62c-6 0-9-3-9-7 0-5 3-8 10-10l18-5 18-15c4-3 8-5 13-5h48c7 0 12 2 17 6l15 13 40 6c7 1 11 4 11 10 0 4-3 7-9 7H20Z" fill="#3d3016" opacity=".9"/><circle cx="64" cy="62" r="12" fill="#241c0c" stroke="#7a6530" stroke-width="3"/><circle cx="176" cy="62" r="12" fill="#241c0c" stroke="#7a6530" stroke-width="3"/></svg>
+          <!-- Sedan silhouette: three-box profile with distinct boot deck -->
+          <svg viewBox="0 0 240 84" fill="none" aria-hidden="true">
+            <defs><linearGradient id="g-dzire" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a98a4c"/><stop offset="1" stop-color="#3d3016"/></linearGradient></defs>
+            <ellipse cx="118" cy="77" rx="88" ry="4.5" fill="#000" opacity=".38"/>
+            <path d="M20 66 V52 Q20 45 28 43 L52 39 68 21 Q72 15 81 15 H136 Q144 15 149 20 L166 37 202 42 Q214 44 214 52 V66 H193 A15 15 0 0 0 163 66 H75 A15 15 0 0 0 45 66 Z" fill="url(#g-dzire)"/>
+            <path d="M64 35 L74 20 Q76 18 80 18 H132 Q138 18 142 22 L154 35 Z" fill="#201a0e" opacity=".9"/>
+            <path d="M106 18.5 V35" stroke="#57451f" stroke-width="4"/>
+            <path d="M30 43 H208" stroke="#e8cf7a" stroke-width="1.2" opacity=".3"/>
+            <path d="M170 40 V52" stroke="#57451f" stroke-width="1.4" opacity=".7"/>
+            <rect x="22" y="46" width="12" height="5" rx="2.5" fill="#f6e7ae" opacity=".95"/>
+            <rect x="205" y="45" width="7" height="6" rx="2" fill="#e8cf7a" opacity=".8"/>
+            <circle cx="60" cy="62" r="12" fill="#241c0c" stroke="#8a7538" stroke-width="3"/>
+            <circle cx="60" cy="62" r="5.5" fill="none" stroke="#8a7538" stroke-width="1.5" opacity=".65"/>
+            <circle cx="178" cy="62" r="12" fill="#241c0c" stroke="#8a7538" stroke-width="3"/>
+            <circle cx="178" cy="62" r="5.5" fill="none" stroke="#8a7538" stroke-width="1.5" opacity=".65"/>
+          </svg>
         </div>
         <div class="car-body">
           <h3 class="car-name">Swift Dzire</h3>
@@ -418,7 +469,21 @@ footer{
 
       <article class="car-card reveal">
         <div class="car-visual card-silver">
-          <svg viewBox="0 0 240 80" fill="none" aria-hidden="true"><path d="M22 62c-6 0-9-3-9-7 0-5 3-8 9-10l17-5 17-16c4-4 8-5 13-5h44c6 0 11 2 16 6l16 14 38 6c7 1 10 4 10 10 0 4-3 7-8 7H22Z" fill="#3c4048" opacity=".9"/><circle cx="64" cy="62" r="12" fill="#22242a" stroke="#6a7078" stroke-width="3"/><circle cx="174" cy="62" r="12" fill="#22242a" stroke="#6a7078" stroke-width="3"/></svg>
+          <!-- Hatchback silhouette: compact, rounded roof, steep tailgate -->
+          <svg viewBox="0 0 240 84" fill="none" aria-hidden="true">
+            <defs><linearGradient id="g-swift" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6acb7"/><stop offset="1" stop-color="#33363e"/></linearGradient></defs>
+            <ellipse cx="120" cy="77" rx="78" ry="4.5" fill="#000" opacity=".38"/>
+            <path d="M36 66 V52 Q36 45 44 43 L62 38 76 20 Q80 14 89 14 H140 Q149 14 155 19 L170 28 Q194 37 200 46 Q202 49 202 53 V66 H187 A15 15 0 0 0 157 66 H83 A15 15 0 0 0 53 66 Z" fill="url(#g-swift)"/>
+            <path d="M66 34 L76 19 Q78 17 83 17 H138 Q145 17 149 21 L161 30 L155 34 Z" fill="#23262d" opacity=".9"/>
+            <path d="M108 17.5 V34" stroke="#565b64" stroke-width="4"/>
+            <path d="M46 42 H192" stroke="#ffffff" stroke-width="1.2" opacity=".22"/>
+            <rect x="38" y="46" width="11" height="5" rx="2.5" fill="#f6e7ae" opacity=".95"/>
+            <rect x="194" y="44" width="6" height="7" rx="2" fill="#e8cf7a" opacity=".8"/>
+            <circle cx="68" cy="62" r="12" fill="#16181d" stroke="#7b828c" stroke-width="3"/>
+            <circle cx="68" cy="62" r="5.5" fill="none" stroke="#7b828c" stroke-width="1.5" opacity=".65"/>
+            <circle cx="172" cy="62" r="12" fill="#16181d" stroke="#7b828c" stroke-width="3"/>
+            <circle cx="172" cy="62" r="5.5" fill="none" stroke="#7b828c" stroke-width="1.5" opacity=".65"/>
+          </svg>
         </div>
         <div class="car-body">
           <h3 class="car-name">Maruti Swift</h3>
@@ -430,7 +495,6 @@ footer{
 
     </div>
     <p class="fleet-hint">Swipe to explore →</p>
-    <p class="assure-line reveal">🛡 <b>₹200/day insurance add-on</b> = you pay <b>zero</b> in an accident. Without it, standard terms apply — see <a href="terms.html">Terms &amp; Conditions</a>.</p>
   </div>
 </section>
 
