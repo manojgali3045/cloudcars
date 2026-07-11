@@ -1,292 +1,553 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CloudCars.in | Official Pilgrim Self-Drive</title>
-    <link href="https://fonts.googleapis.com/css2?family=Laila:wght@500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-    <style>
-        /* --- TTD THEME VARIABLES --- */
-        :root {
-            --ttd-blue: #004d99;
-            --ttd-gold: #d4af37;
-            --ttd-bg: #f5f5f5;
-            --text-dark: #333;
-            --success-green: #006400;
-            --alert-red: #8b0000;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CloudCars.in — Premium Self-Drive Rentals, Tirupati</title>
+<meta name="description" content="Premium self-drive car rentals in Tirupati. Airport delivery, unlimited kilometers, zero-liability cover. Book on WhatsApp: 9542442552.">
+<meta name="theme-color" content="#0a0a0c">
+<link rel="canonical" href="https://cloudcars.in/">
+<meta property="og:title" content="CloudCars.in — Premium Self-Drive Rentals, Tirupati">
+<meta property="og:description" content="Arrive like you meant it. Self-drive cars from ₹1,100/day. Airport delivery & temple circuit. WhatsApp 9542442552.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cloudcars.in/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --ink:#0a0a0c;
+  --ink-2:#101014;
+  --ink-3:#16161c;
+  --gold:#d4af37;
+  --gold-soft:#e8cf7a;
+  --paper:#f2efe6;
+  --mist:rgba(242,239,230,.62);
+  --line:rgba(212,175,55,.25);
+  --wa:#25d366;
+  --serif:'Cinzel',Georgia,serif;
+  --sans:'Inter',system-ui,-apple-system,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  background:var(--ink);
+  color:var(--paper);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+::selection{background:var(--gold);color:var(--ink)}
 
-        /* --- RESET & BASE --- */
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Roboto', sans-serif; background-color: var(--ttd-bg); color: var(--text-dark); padding-bottom: 20px; }
-        a { text-decoration: none; color: inherit; }
+/* ============ INTRO TITLE CARD ============ */
+.intro{
+  position:fixed;inset:0;z-index:2000;
+  background:var(--ink);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;
+  animation:intro-out .8s ease 2s forwards;
+  pointer-events:none;
+}
+.intro-title{
+  font-family:var(--serif);font-weight:600;color:var(--paper);
+  font-size:clamp(1.6rem,7vw,3.4rem);text-transform:uppercase;
+  letter-spacing:.12em;
+  animation:track-open 1.8s cubic-bezier(.16,1,.3,1) forwards;
+  opacity:0;
+}
+.intro-rule{
+  width:0;height:1px;background:var(--gold);
+  animation:rule-grow 1.4s ease .5s forwards;
+}
+.intro-kicker{
+  font-size:.68rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);
+  opacity:0;animation:fade-up .9s ease .9s forwards;
+}
+@keyframes track-open{from{opacity:0;letter-spacing:.5em;filter:blur(6px)}to{opacity:1;letter-spacing:.12em;filter:blur(0)}}
+@keyframes rule-grow{to{width:min(260px,60vw)}}
+@keyframes fade-up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes intro-out{to{opacity:0;visibility:hidden}}
 
-        /* --- HEADER --- */
-        header {
-            background-color: white;
-            border-bottom: 4px solid var(--ttd-gold);
-            padding: 15px;
-            position: sticky; top: 0; z-index: 1000;
-            display: flex; justify-content: space-between; align-items: center;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-        .brand-name { color: var(--ttd-blue); font-size: 1.4rem; font-weight: 700; font-family: 'Laila', serif; border-left: 4px solid var(--ttd-blue); padding-left: 10px; }
-        .header-phone { font-weight: bold; color: var(--ttd-blue); font-size: 1.1rem; }
+/* ============ NAV ============ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 20px;
+  background:linear-gradient(rgba(10,10,12,.92),rgba(10,10,12,.75) 70%,transparent);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+.wordmark{
+  font-family:var(--serif);font-weight:600;font-size:1.05rem;
+  letter-spacing:.14em;text-transform:uppercase;
+}
+.wordmark em{font-style:normal;color:var(--gold)}
+.nav-call{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--line);border-radius:999px;
+  padding:10px 18px;font-size:.85rem;font-weight:600;letter-spacing:.04em;
+  color:var(--gold-soft);
+  transition:border-color .3s,background .3s;
+  min-height:44px;
+}
+.nav-call:hover{border-color:var(--gold);background:rgba(212,175,55,.08)}
 
-        /* --- SLIDER (CAROUSEL) STYLES --- */
-        .slider-container {
-            position: relative;
-            max-width: 800px;
-            margin: 15px auto;
-            border-radius: 8px;
-            overflow: hidden;
-            background: #000;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-        }
+/* ============ HERO ============ */
+.hero{
+  min-height:100svh;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;position:relative;overflow:hidden;
+  padding:96px 24px 72px;
+  background:
+    radial-gradient(120% 90% at 50% 110%,rgba(212,175,55,.10),transparent 55%),
+    linear-gradient(180deg,var(--ink) 0%,var(--ink-2) 100%);
+}
+.hero::before{
+  content:"";position:absolute;inset:-40%;
+  background:conic-gradient(from 180deg at 50% 50%,transparent 0deg,rgba(212,175,55,.06) 20deg,transparent 45deg);
+  animation:beam 14s linear infinite;
+  pointer-events:none;
+}
+@keyframes beam{to{transform:rotate(360deg)}}
+.hero-kicker{
+  font-size:.7rem;letter-spacing:.48em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:22px;
+}
+.hero h1{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(2.2rem,9vw,4.6rem);
+  line-height:1.12;text-transform:uppercase;letter-spacing:.04em;
+  max-width:14ch;
+}
+.hero-sub{
+  margin-top:20px;color:var(--mist);font-size:.98rem;max-width:34ch;
+}
+.hero-ctas{
+  margin-top:38px;display:flex;flex-direction:column;gap:14px;width:100%;max-width:340px;
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:54px;padding:14px 28px;border-radius:999px;
+  font-weight:600;font-size:1rem;letter-spacing:.02em;
+  transition:transform .25s,box-shadow .25s,background .25s,border-color .25s;
+}
+.btn:active{transform:scale(.98)}
+.btn-wa{
+  background:var(--wa);color:#04140a;
+  box-shadow:0 8px 30px rgba(37,211,102,.25);
+}
+.btn-wa:hover{box-shadow:0 10px 38px rgba(37,211,102,.4);transform:translateY(-2px)}
+.btn-ghost{
+  border:1px solid var(--line);color:var(--paper);
+}
+.btn-ghost:hover{border-color:var(--gold);background:rgba(212,175,55,.06)}
+.wa-glyph{width:22px;height:22px;flex:none}
+.scroll-cue{
+  position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
+  color:var(--mist);font-size:.65rem;letter-spacing:.4em;text-transform:uppercase;
+  animation:cue 2.4s ease-in-out infinite;
+}
+@keyframes cue{0%,100%{opacity:.35;transform:translate(-50%,0)}50%{opacity:.9;transform:translate(-50%,6px)}}
 
-        .slides {
-            display: flex;
-            transition: transform 0.5s ease-in-out;
-            width: 400%; /* 4 Slides = 400% */
-        }
+/* ============ SECTIONS ============ */
+section{padding:84px 0}
+.shell{max-width:1080px;margin:0 auto;padding:0 24px}
+.sec-kicker{
+  font-size:.66rem;letter-spacing:.46em;text-transform:uppercase;color:var(--gold);
+  display:block;margin-bottom:14px;
+}
+.sec-title{
+  font-family:var(--serif);font-weight:600;text-transform:uppercase;
+  font-size:clamp(1.5rem,5.5vw,2.4rem);letter-spacing:.06em;line-height:1.2;
+}
+.sec-head{margin-bottom:44px}
 
-        .slide {
-            width: 100%;
-            position: relative;
-        }
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
 
-        .slide img {
-            width: 100%;
-            height: 250px; /* Fixed height for consistency */
-            object-fit: cover;
-            display: block;
-            opacity: 0.8; /* Slight dim to make text pop */
-        }
+/* ============ FLEET ============ */
+.fleet-track{
+  display:flex;gap:18px;overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  padding:4px 24px 24px;
+  margin:0 -24px;
+  scrollbar-width:none;
+}
+.fleet-track::-webkit-scrollbar{display:none}
+.car-card{
+  flex:0 0 84%;max-width:340px;scroll-snap-align:center;
+  border-radius:16px;overflow:hidden;
+  border:1px solid rgba(242,239,230,.08);
+  background:var(--ink-3);
+  display:flex;flex-direction:column;
+  transition:transform .35s ease,border-color .35s;
+}
+.car-card:hover{transform:translateY(-6px);border-color:var(--line)}
+/* Photo slot: when a real photo exists, set style="--card-image:url(images/car.jpg)"
+   on .car-visual — the gradient stays underneath as a tint. */
+.car-visual{
+  position:relative;height:200px;
+  background:var(--card-image,none),var(--card-tint);
+  background-size:cover;background-position:center;
+  display:flex;align-items:flex-end;justify-content:center;
+}
+.car-visual svg{
+  width:78%;height:auto;opacity:.5;margin-bottom:18px;
+  filter:drop-shadow(0 12px 20px rgba(0,0,0,.5));
+}
+.card-obsidian{--card-tint:radial-gradient(120% 100% at 50% 0%,#2a2a33,#0c0c10 70%)}
+.card-sapphire{--card-tint:radial-gradient(120% 100% at 50% 0%,#1c3a6e,#0a1226 70%)}
+.card-champagne{--card-tint:radial-gradient(120% 100% at 50% 0%,#8a713a,#241c0c 70%)}
+.card-silver{--card-tint:radial-gradient(120% 100% at 50% 0%,#8d939e,#22242a 70%)}
+.car-flag{
+  position:absolute;top:14px;left:14px;
+  font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--gold-soft);border:1px solid var(--line);
+  padding:5px 12px;border-radius:999px;background:rgba(10,10,12,.55);
+}
+.car-body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:14px;flex:1}
+.car-name{
+  font-family:var(--serif);font-weight:600;font-size:1.22rem;
+  letter-spacing:.05em;text-transform:uppercase;
+}
+.car-chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  font-size:.72rem;letter-spacing:.08em;color:var(--mist);
+  border:1px solid rgba(242,239,230,.14);border-radius:999px;padding:4px 12px;
+}
+.car-price{margin-top:auto;display:flex;align-items:baseline;gap:6px}
+.car-price strong{font-family:var(--serif);font-size:1.9rem;color:var(--gold-soft);font-weight:600;letter-spacing:.02em}
+.car-price span{color:var(--mist);font-size:.82rem}
+.car-book{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;border-radius:10px;font-weight:600;font-size:.92rem;
+  background:rgba(37,211,102,.12);color:var(--wa);
+  border:1px solid rgba(37,211,102,.35);
+  transition:background .3s,color .3s;
+}
+.car-book:hover{background:var(--wa);color:#04140a}
+.fleet-hint{margin-top:6px;text-align:center;color:var(--mist);font-size:.72rem;letter-spacing:.24em;text-transform:uppercase}
 
-        .slide-caption {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: linear-gradient(transparent, rgba(0,0,0,0.9));
-            color: white;
-            padding: 15px;
-            text-align: left;
-        }
+/* ============ INSURANCE ============ */
+.cover{background:linear-gradient(180deg,var(--ink) 0%,var(--ink-2) 100%)}
+.cover-grid{display:grid;gap:18px}
+.cover-card{
+  border-radius:16px;padding:28px 26px;
+  border:1px solid rgba(242,239,230,.1);
+  background:var(--ink-3);
+  position:relative;
+}
+.cover-card.rec{
+  border-color:var(--gold);
+  background:linear-gradient(160deg,rgba(212,175,55,.10),var(--ink-3) 55%);
+}
+.rec-tag{
+  position:absolute;top:-11px;right:20px;
+  background:var(--gold);color:var(--ink);
+  font-size:.62rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;
+  padding:4px 14px;border-radius:999px;
+}
+.cover-name{font-family:var(--serif);font-size:1rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+.cover-price{color:var(--gold-soft);font-size:.85rem;margin-bottom:16px}
+.cover-card ul{list-style:none}
+.cover-card li{padding:7px 0;display:flex;gap:12px;font-size:.94rem;color:var(--mist)}
+.cover-card li b{color:var(--paper);font-weight:600}
+.mark-y{color:var(--wa)}
+.mark-n{color:#c0564f}
 
-        .caption-title { font-size: 1.3rem; font-weight: bold; color: var(--ttd-gold); }
-        .caption-price { font-size: 1.1rem; font-weight: bold; }
-        .caption-badge { background: var(--ttd-blue); padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; margin-left: 10px; vertical-align: middle; }
+/* ============ TERMS ============ */
+.terms-grid{display:grid;gap:14px}
+.term{
+  display:flex;gap:16px;align-items:flex-start;
+  border-bottom:1px solid rgba(242,239,230,.08);
+  padding:18px 4px;
+}
+.term-glyph{
+  flex:none;width:38px;height:38px;border-radius:50%;
+  border:1px solid var(--line);color:var(--gold);
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+}
+.term h3{font-size:.98rem;font-weight:600;letter-spacing:.02em}
+.term p{color:var(--mist);font-size:.86rem}
 
-        /* Navigation Dots */
-        .dots-container {
-            text-align: center;
-            position: absolute;
-            bottom: 10px;
-            width: 100%;
-            z-index: 10;
-        }
-        .dot {
-            height: 10px; width: 10px;
-            margin: 0 5px;
-            background-color: #bbb;
-            border-radius: 50%;
-            display: inline-block;
-            cursor: pointer;
-        }
-        .dot.active { background-color: var(--ttd-gold); }
+/* ============ FINAL CTA ============ */
+.finale{
+  text-align:center;
+  background:
+    radial-gradient(100% 120% at 50% 120%,rgba(212,175,55,.16),transparent 60%),
+    var(--ink-2);
+  border-top:1px solid rgba(212,175,55,.15);
+}
+.finale h2{
+  font-family:var(--serif);font-weight:600;text-transform:uppercase;
+  font-size:clamp(1.7rem,7vw,3rem);letter-spacing:.05em;margin-bottom:14px;
+}
+.finale p{color:var(--mist);margin-bottom:34px}
+.finale .btn{max-width:340px;width:100%;margin:0 auto}
+.finale-tel{display:block;margin-top:20px;color:var(--gold-soft);letter-spacing:.08em;font-size:.95rem}
 
-        /* --- CONTENT SECTIONS --- */
-        .container { max-width: 800px; margin: 0 auto; padding: 0 15px; }
-        
-        .section-header {
-            color: var(--ttd-blue); font-size: 1.2rem; font-weight: 700;
-            margin: 25px 0 10px 0; border-bottom: 2px solid var(--ttd-gold);
-            display: inline-block;
-        }
+/* ============ ABOUT ============ */
+.about-copy{max-width:60ch}
+.about-copy p{color:var(--mist);font-size:.98rem;margin-bottom:18px}
+.about-copy p:first-child{color:var(--paper)}
+.about-copy p:last-child{margin-bottom:0}
 
-        /* Fleet List (Static Fallback/Detailed View) */
-        .fleet-row {
-            background: white; border: 1px solid #ddd; border-left: 4px solid var(--ttd-blue);
-            padding: 15px; margin-bottom: 10px; border-radius: 4px;
-            display: flex; justify-content: space-between; align-items: center;
-        }
-        .fleet-info h3 { font-size: 1rem; color: #333; }
-        .fleet-info p { font-size: 0.9rem; color: #666; }
-        .fleet-price { font-weight: bold; color: var(--ttd-blue); font-size: 1.1rem; }
+/* ============ FOOTER ============ */
+footer{
+  padding:44px 24px 56px;text-align:center;
+  border-top:1px solid rgba(242,239,230,.07);
+  color:var(--mist);font-size:.82rem;
+}
+.foot-mark{font-family:var(--serif);letter-spacing:.16em;text-transform:uppercase;color:var(--paper);margin-bottom:16px}
+.foot-links{display:flex;justify-content:center;gap:26px;margin-bottom:18px;flex-wrap:wrap}
+.foot-links a{transition:color .3s}
+.foot-links a:hover{color:var(--gold-soft)}
 
-        /* Insurance */
-        .insurance-box {
-            background: white; padding: 15px; border-radius: 6px; border: 1px solid #ddd;
-            margin-bottom: 10px;
-        }
-        .ins-header { font-weight: bold; margin-bottom: 5px; display: flex; justify-content: space-between; }
-        .tick { color: var(--success-green); margin-right: 5px; }
-        .cross { color: var(--alert-red); margin-right: 5px; }
+/* ============ DESKTOP ============ */
+@media(min-width:768px){
+  nav{padding:18px 40px}
+  .hero-ctas{flex-direction:row;max-width:none;width:auto}
+  .btn{min-width:220px}
+  .fleet-track{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    overflow:visible;margin:0;padding:0;
+  }
+  .car-card{max-width:none;flex:auto}
+  .fleet-hint{display:none}
+  .cover-grid{grid-template-columns:1fr 1fr;gap:24px}
+  .terms-grid{grid-template-columns:1fr 1fr;gap:10px 48px}
+}
+@media(min-width:1080px){
+  .car-visual{height:220px}
+}
 
-        /* Contact */
-        .whatsapp-btn {
-            display: block; background-color: #25D366; color: white;
-            text-align: center; padding: 15px; border-radius: 8px;
-            font-size: 1.3rem; font-weight: bold; margin: 30px 0;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-
-    </style>
+/* ============ REDUCED MOTION ============ */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .intro{display:none}
+  .hero::before{animation:none}
+  .scroll-cue{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  .btn,.car-card{transition:none}
+}
+</style>
 </head>
 <body>
 
-    <header>
-        <div class="brand-name">CloudCars.in</div>
-        <a href="tel:9542442552" class="header-phone">✆ 9542442552</a>
-    </header>
+<!-- Cinematic intro title card (auto-dismisses; hidden for reduced motion) -->
+<div class="intro" aria-hidden="true">
+  <p class="intro-kicker">Tirupati · Self-Drive</p>
+  <div class="intro-title">CloudCars</div>
+  <div class="intro-rule"></div>
+</div>
 
-    <div class="slider-container">
-        <div class="slides" id="slider">
-            
-            <div class="slide">
-                <img src="images/creta.jpg" alt="Black Creta">
-                <div class="slide-caption">
-                    <div class="caption-title">Black Creta Knight <span class="caption-badge">Featured</span></div>
-                    <div class="caption-price">₹3,000 / day</div>
-                </div>
-            </div>
+<nav>
+  <a href="#" class="wordmark" aria-label="CloudCars.in home">Cloud<em>Cars</em>.in</a>
+  <a href="tel:9542442552" class="nav-call">✆ 9542442552</a>
+</nav>
 
-            <div class="slide">
-                <img src="images/carens.jpg" alt="Kia Carens">
-                <div class="slide-caption">
-                    <div class="caption-title">Blue Kia Carens</div>
-                    <div class="caption-price">₹2,500 / day (6+1 Seater)</div>
-                </div>
-            </div>
+<header class="hero">
+  <p class="hero-kicker">Tirupati · Self-Drive · Since Day One</p>
+  <h1>Arrive Like You Meant It</h1>
+  <p class="hero-sub">Premium self-drive cars, delivered to Tirupati Airport and the Temple circuit. Your journey, your wheel.</p>
+  <div class="hero-ctas">
+    <a class="btn btn-wa" href="https://wa.me/919542442552?text=Hi%20CloudCars%2C%20I%27d%20like%20to%20book%20a%20self-drive%20car." target="_blank" rel="noopener">
+      <svg class="wa-glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.4-.5c.1-.2.2-.3.3-.5v-.5c0-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7a9.2 9.2 0 0 0 3.5 3.1c.5.2.9.3 1.2.4.5.2 1 .1 1.3.1.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3Z"/></svg>
+      Book on WhatsApp
+    </a>
+    <a class="btn btn-ghost" href="#fleet">View the Fleet</a>
+  </div>
+  <span class="scroll-cue">Scroll</span>
+</header>
 
-            <div class="slide">
-                <img src="images/desire.jpg" alt="Swift Desire">
-                <div class="slide-caption">
-                    <div class="caption-title">Swift Desire Gold</div>
-                    <div class="caption-price">₹1,400 / day</div>
-                </div>
-            </div>
+<main>
 
-            <div class="slide">
-                <img src="images/swift.jpg" alt="Swift Silver">
-                <div class="slide-caption">
-                    <div class="caption-title">Swift Silver</div>
-                    <div class="caption-price">₹1,100 / day</div>
-                </div>
-            </div>
-
-        </div>
-        
-        <div class="dots-container">
-            <span class="dot active"></span>
-            <span class="dot"></span>
-            <span class="dot"></span>
-            <span class="dot"></span>
-        </div>
+<section id="fleet">
+  <div class="shell">
+    <div class="sec-head reveal">
+      <span class="sec-kicker">The Fleet</span>
+      <h2 class="sec-title">Choose Your Character</h2>
     </div>
+    <div class="fleet-track">
 
-    <div class="container">
-        
-        <div class="section-header">Fleet Rates</div>
-        
-        <div class="fleet-row">
-            <div class="fleet-info">
-                <h3>Black Creta (Automatic)</h3>
-                <p>Knight Edition • Premium</p>
-            </div>
-            <div class="fleet-price">₹3,000</div>
+      <article class="car-card reveal">
+        <div class="car-visual card-obsidian">
+          <span class="car-flag">Featured</span>
+          <svg viewBox="0 0 240 80" fill="none" aria-hidden="true"><path d="M18 62c-6 0-8-4-8-8 0-6 4-9 12-11l16-4 20-16c4-3 8-5 14-5h52c8 0 14 2 20 7l14 12 42 7c8 2 12 5 12 11 0 4-2 7-8 7H18Z" fill="#000" opacity=".85"/><circle cx="62" cy="62" r="12" fill="#0a0a0c" stroke="#3a3a44" stroke-width="3"/><circle cx="178" cy="62" r="12" fill="#0a0a0c" stroke="#3a3a44" stroke-width="3"/></svg>
         </div>
+        <div class="car-body">
+          <h3 class="car-name">Black Creta Knight</h3>
+          <div class="car-chips"><span class="chip">Automatic</span><span class="chip">Premium</span><span class="chip">5 Seats</span></div>
+          <div class="car-price"><strong>₹3,000</strong><span>/ day</span></div>
+          <a class="car-book" href="https://wa.me/919542442552?text=Hi%20CloudCars%2C%20I%27d%20like%20to%20book%20the%20Black%20Creta%20Knight%20(%E2%82%B93%2C000%2Fday)." target="_blank" rel="noopener">Book the Knight</a>
+        </div>
+      </article>
 
-        <div class="fleet-row">
-            <div class="fleet-info">
-                <h3>Kia Carens (Manual)</h3>
-                <p>7-Seater • Family Choice</p>
-            </div>
-            <div class="fleet-price">₹2,500</div>
+      <article class="car-card reveal">
+        <div class="car-visual card-sapphire">
+          <svg viewBox="0 0 240 80" fill="none" aria-hidden="true"><path d="M16 62c-5 0-7-3-7-7 0-6 4-9 11-11l14-3 16-17c4-4 9-6 15-6h64c7 0 12 2 17 6l16 14 36 6c7 2 11 5 11 11 0 4-2 7-7 7H16Z" fill="#0d1c3d" opacity=".9"/><circle cx="60" cy="62" r="12" fill="#0a1226" stroke="#2c4a80" stroke-width="3"/><circle cx="180" cy="62" r="12" fill="#0a1226" stroke="#2c4a80" stroke-width="3"/></svg>
         </div>
+        <div class="car-body">
+          <h3 class="car-name">Kia Carens</h3>
+          <div class="car-chips"><span class="chip">7-Seater</span><span class="chip">Manual</span><span class="chip">Family</span></div>
+          <div class="car-price"><strong>₹2,500</strong><span>/ day</span></div>
+          <a class="car-book" href="https://wa.me/919542442552?text=Hi%20CloudCars%2C%20I%27d%20like%20to%20book%20the%20Kia%20Carens%20(%E2%82%B92%2C500%2Fday)." target="_blank" rel="noopener">Book the Carens</a>
+        </div>
+      </article>
 
-        <div class="fleet-row">
-            <div class="fleet-info">
-                <h3>Swift Desire</h3>
-                <p>Sedan • Gold Dust</p>
-            </div>
-            <div class="fleet-price">₹1,400</div>
+      <article class="car-card reveal">
+        <div class="car-visual card-champagne">
+          <svg viewBox="0 0 240 80" fill="none" aria-hidden="true"><path d="M20 62c-6 0-9-3-9-7 0-5 3-8 10-10l18-5 18-15c4-3 8-5 13-5h48c7 0 12 2 17 6l15 13 40 6c7 1 11 4 11 10 0 4-3 7-9 7H20Z" fill="#3d3016" opacity=".9"/><circle cx="64" cy="62" r="12" fill="#241c0c" stroke="#7a6530" stroke-width="3"/><circle cx="176" cy="62" r="12" fill="#241c0c" stroke="#7a6530" stroke-width="3"/></svg>
         </div>
+        <div class="car-body">
+          <h3 class="car-name">Swift Dzire</h3>
+          <div class="car-chips"><span class="chip">Sedan</span><span class="chip">Gold Dust</span></div>
+          <div class="car-price"><strong>₹1,400</strong><span>/ day</span></div>
+          <a class="car-book" href="https://wa.me/919542442552?text=Hi%20CloudCars%2C%20I%27d%20like%20to%20book%20the%20Swift%20Dzire%20(%E2%82%B91%2C400%2Fday)." target="_blank" rel="noopener">Book the Dzire</a>
+        </div>
+      </article>
 
-        <div class="fleet-row">
-            <div class="fleet-info">
-                <h3>Maruti Swift</h3>
-                <p>Hatchback • Silver</p>
-            </div>
-            <div class="fleet-price">₹1,100</div>
+      <article class="car-card reveal">
+        <div class="car-visual card-silver">
+          <svg viewBox="0 0 240 80" fill="none" aria-hidden="true"><path d="M22 62c-6 0-9-3-9-7 0-5 3-8 9-10l17-5 17-16c4-4 8-5 13-5h44c6 0 11 2 16 6l16 14 38 6c7 1 10 4 10 10 0 4-3 7-8 7H22Z" fill="#3c4048" opacity=".9"/><circle cx="64" cy="62" r="12" fill="#22242a" stroke="#6a7078" stroke-width="3"/><circle cx="174" cy="62" r="12" fill="#22242a" stroke="#6a7078" stroke-width="3"/></svg>
         </div>
+        <div class="car-body">
+          <h3 class="car-name">Maruti Swift</h3>
+          <div class="car-chips"><span class="chip">Hatchback</span><span class="chip">Silver</span></div>
+          <div class="car-price"><strong>₹1,100</strong><span>/ day</span></div>
+          <a class="car-book" href="https://wa.me/919542442552?text=Hi%20CloudCars%2C%20I%27d%20like%20to%20book%20the%20Maruti%20Swift%20(%E2%82%B91%2C100%2Fday)." target="_blank" rel="noopener">Book the Swift</a>
+        </div>
+      </article>
 
-        <div class="section-header">"Piece of Mind" Insurance</div>
-        <div class="insurance-box" style="border-left: 4px solid var(--success-green);">
-            <div class="ins-header">
-                <span>WITH ADD-ON (+₹200)</span>
-                <span style="color:var(--success-green)">Recommended</span>
-            </div>
-            <p><span class="tick">✓</span> You pay ZERO in accidents</p>
-            <p><span class="tick">✓</span> Full Company Coverage</p>
-        </div>
-        <div class="insurance-box" style="border-left: 4px solid var(--alert-red);">
-            <div class="ins-header">
-                <span>WITHOUT ADD-ON</span>
-            </div>
-            <p><span class="cross">✗</span> You pay first ₹10,000 damages</p>
-        </div>
+    </div>
+    <p class="fleet-hint">Swipe to explore →</p>
+  </div>
+</section>
 
-        <div class="section-header">Important Terms</div>
-        <ul style="padding-left: 20px; font-size: 0.95rem; color: #444; margin-bottom: 20px;">
-            <li>Unlimited Kilometers</li>
-            <li>Airport Delivery & Collection Available</li>
-            <li>Customer pays Fuel & Tolls</li>
-            <li>Border crossing allowed (Inform us)</li>
+<section class="cover">
+  <div class="shell">
+    <div class="sec-head reveal">
+      <span class="sec-kicker">Peace of Mind</span>
+      <h2 class="sec-title">Zero-Worry Cover</h2>
+    </div>
+    <div class="cover-grid">
+      <div class="cover-card rec reveal">
+        <span class="rec-tag">Recommended</span>
+        <h3 class="cover-name">With Add-On</h3>
+        <p class="cover-price">+ ₹200 / day</p>
+        <ul>
+          <li><span class="mark-y">✓</span><span>You pay <b>zero</b> in accidents</span></li>
+          <li><span class="mark-y">✓</span><span>Full company coverage</span></li>
+          <li><span class="mark-y">✓</span><span>Drive with a clear head</span></li>
         </ul>
-
-        <a href="https://wa.me/919542442552" class="whatsapp-btn">
-            WhatsApp Now: 9542442552
-        </a>
-        <p style="text-align: center; font-size: 0.9rem; color: #666;">
-            Serving Tirupati Airport & Temple Circuit
-        </p>
-
+      </div>
+      <div class="cover-card reveal">
+        <h3 class="cover-name">Without Add-On</h3>
+        <p class="cover-price">Standard</p>
+        <ul>
+          <li><span class="mark-n">✗</span><span>You pay the <b>first ₹10,000</b> of damages</span></li>
+        </ul>
+      </div>
     </div>
+  </div>
+</section>
 
-    <script>
-        let currentIndex = 0;
-        const slides = document.getElementById('slider');
-        const dots = document.querySelectorAll('.dot');
-        const totalSlides = 4;
+<section>
+  <div class="shell">
+    <div class="sec-head reveal">
+      <span class="sec-kicker">The Fine Print</span>
+      <h2 class="sec-title">Straight Terms</h2>
+    </div>
+    <div class="terms-grid">
+      <div class="term reveal">
+        <span class="term-glyph">∞</span>
+        <div><h3>Unlimited Kilometers</h3><p>No meter anxiety. Drive as far as the day takes you.</p></div>
+      </div>
+      <div class="term reveal">
+        <span class="term-glyph">✈</span>
+        <div><h3>Airport Delivery &amp; Collection</h3><p>Your car waits at Tirupati Airport when you land.</p></div>
+      </div>
+      <div class="term reveal">
+        <span class="term-glyph">⛽</span>
+        <div><h3>Fuel &amp; Tolls On You</h3><p>You pay only for what you burn and cross.</p></div>
+      </div>
+      <div class="term reveal">
+        <span class="term-glyph">⚑</span>
+        <div><h3>Border Crossing Allowed</h3><p>Heading out of state? Just inform us first.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-        // Function to move slider
-        function showSlide(index) {
-            // Loop back to start if at end
-            if (index >= totalSlides) currentIndex = 0;
-            else if (index < 0) currentIndex = totalSlides - 1;
-            else currentIndex = index;
+<section id="about" class="cover">
+  <div class="shell">
+    <div class="sec-head reveal">
+      <span class="sec-kicker">About Us</span>
+      <h2 class="sec-title">Twenty Years on These Roads</h2>
+    </div>
+    <div class="about-copy reveal">
+      <p>CloudCars.in opened its doors in 2025, but the road behind us is much longer. Our family has served travelers in the Tirupati region for over twenty years in the travel and transport business — long before self-drive was a word anyone here used.</p>
+      <p>That matters when you're handing your trip to strangers in an unfamiliar city. We are not an app with no one behind it, and not a season operator who disappears after festival crowds leave. The person on the other end of the WhatsApp line knows these roads, the Ghat timings, and the value of your darshan slot.</p>
+      <p>Every car we hand over is one we would put our own family in. That has been the standard for two decades. It doesn't change now.</p>
+    </div>
+  </div>
+</section>
 
-            // Move the slider container
-            slides.style.transform = `translateX(-${currentIndex * 25}%)`;
+<section class="finale">
+  <div class="shell reveal">
+    <h2>Your Keys Are Waiting</h2>
+    <p>Serving Tirupati Airport &amp; the Temple Circuit</p>
+    <a class="btn btn-wa" href="https://wa.me/919542442552?text=Hi%20CloudCars%2C%20I%27d%20like%20to%20book%20a%20self-drive%20car." target="_blank" rel="noopener">
+      <svg class="wa-glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.4-.5c.1-.2.2-.3.3-.5v-.5c0-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7a9.2 9.2 0 0 0 3.5 3.1c.5.2.9.3 1.2.4.5.2 1 .1 1.3.1.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3Z"/></svg>
+      WhatsApp: 9542442552
+    </a>
+    <a class="finale-tel" href="tel:9542442552">or call ✆ 9542442552</a>
+  </div>
+</section>
 
-            // Update dots
-            dots.forEach(dot => dot.classList.remove('active'));
-            dots[currentIndex].classList.add('active');
-        }
+</main>
 
-        // Auto play every 3 seconds
-        setInterval(() => {
-            showSlide(currentIndex + 1);
-        }, 3000);
+<footer>
+  <p class="foot-mark">CloudCars.in</p>
+  <div class="foot-links">
+    <a href="#about">About</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+    <a href="guides.html">Traveler Guides</a>
+  </div>
+  <p>© 2026 CloudCars.in — Tirupati, Andhra Pradesh</p>
+</footer>
 
-        // Allow click on dots
-        dots.forEach((dot, index) => {
-            dot.addEventListener('click', () => {
-                showSlide(index);
-            });
-        });
-    </script>
+<script>
+// Scroll-reveal: one observer, unobserve after first entry.
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){
+    els.forEach(function(e){e.classList.add('in')});return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        en.target.classList.add('in');
+        io.unobserve(en.target);
+      }
+    });
+  },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(e,i){
+    e.style.transitionDelay=(i%4)*90+'ms';
+    io.observe(e);
+  });
+})();
+// Remove intro from the tree once its exit animation ends.
+(function(){
+  var intro=document.querySelector('.intro');
+  if(intro){setTimeout(function(){intro.remove()},3000)}
+})();
+</script>
 </body>
 </html>
