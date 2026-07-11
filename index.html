@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudCars.in | Official Pilgrim Self-Drive</title>
+    <link href="https://fonts.googleapis.com/css2?family=Laila:wght@500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- TTD THEME VARIABLES --- */
+        :root {
+            --ttd-blue: #004d99;
+            --ttd-gold: #d4af37;
+            --ttd-bg: #f5f5f5;
+            --text-dark: #333;
+            --success-green: #006400;
+            --alert-red: #8b0000;
+        }
+
+        /* --- RESET & BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Roboto', sans-serif; background-color: var(--ttd-bg); color: var(--text-dark); padding-bottom: 20px; }
+        a { text-decoration: none; color: inherit; }
+
+        /* --- HEADER --- */
+        header {
+            background-color: white;
+            border-bottom: 4px solid var(--ttd-gold);
+            padding: 15px;
+            position: sticky; top: 0; z-index: 1000;
+            display: flex; justify-content: space-between; align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .brand-name { color: var(--ttd-blue); font-size: 1.4rem; font-weight: 700; font-family: 'Laila', serif; border-left: 4px solid var(--ttd-blue); padding-left: 10px; }
+        .header-phone { font-weight: bold; color: var(--ttd-blue); font-size: 1.1rem; }
+
+        /* --- SLIDER (CAROUSEL) STYLES --- */
+        .slider-container {
+            position: relative;
+            max-width: 800px;
+            margin: 15px auto;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .slides {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            width: 400%; /* 4 Slides = 400% */
+        }
+
+        .slide {
+            width: 100%;
+            position: relative;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 250px; /* Fixed height for consistency */
+            object-fit: cover;
+            display: block;
+            opacity: 0.8; /* Slight dim to make text pop */
+        }
+
+        .slide-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+
+        .caption-title { font-size: 1.3rem; font-weight: bold; color: var(--ttd-gold); }
+        .caption-price { font-size: 1.1rem; font-weight: bold; }
+        .caption-badge { background: var(--ttd-blue); padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; margin-left: 10px; vertical-align: middle; }
+
+        /* Navigation Dots */
+        .dots-container {
+            text-align: center;
+            position: absolute;
+            bottom: 10px;
+            width: 100%;
+            z-index: 10;
+        }
+        .dot {
+            height: 10px; width: 10px;
+            margin: 0 5px;
+            background-color: #bbb;
+            border-radius: 50%;
+            display: inline-block;
+            cursor: pointer;
+        }
+        .dot.active { background-color: var(--ttd-gold); }
+
+        /* --- CONTENT SECTIONS --- */
+        .container { max-width: 800px; margin: 0 auto; padding: 0 15px; }
+        
+        .section-header {
+            color: var(--ttd-blue); font-size: 1.2rem; font-weight: 700;
+            margin: 25px 0 10px 0; border-bottom: 2px solid var(--ttd-gold);
+            display: inline-block;
+        }
+
+        /* Fleet List (Static Fallback/Detailed View) */
+        .fleet-row {
+            background: white; border: 1px solid #ddd; border-left: 4px solid var(--ttd-blue);
+            padding: 15px; margin-bottom: 10px; border-radius: 4px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .fleet-info h3 { font-size: 1rem; color: #333; }
+        .fleet-info p { font-size: 0.9rem; color: #666; }
+        .fleet-price { font-weight: bold; color: var(--ttd-blue); font-size: 1.1rem; }
+
+        /* Insurance */
+        .insurance-box {
+            background: white; padding: 15px; border-radius: 6px; border: 1px solid #ddd;
+            margin-bottom: 10px;
+        }
+        .ins-header { font-weight: bold; margin-bottom: 5px; display: flex; justify-content: space-between; }
+        .tick { color: var(--success-green); margin-right: 5px; }
+        .cross { color: var(--alert-red); margin-right: 5px; }
+
+        /* Contact */
+        .whatsapp-btn {
+            display: block; background-color: #25D366; color: white;
+            text-align: center; padding: 15px; border-radius: 8px;
+            font-size: 1.3rem; font-weight: bold; margin: 30px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand-name">CloudCars.in</div>
+        <a href="tel:9542442552" class="header-phone">✆ 9542442552</a>
+    </header>
+
+    <div class="slider-container">
+        <div class="slides" id="slider">
+            
+            <div class="slide">
+                <img src="images/creta.jpg" alt="Black Creta">
+                <div class="slide-caption">
+                    <div class="caption-title">Black Creta Knight <span class="caption-badge">Featured</span></div>
+                    <div class="caption-price">₹3,000 / day</div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <img src="images/carens.jpg" alt="Kia Carens">
+                <div class="slide-caption">
+                    <div class="caption-title">Blue Kia Carens</div>
+                    <div class="caption-price">₹2,500 / day (6+1 Seater)</div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <img src="images/desire.jpg" alt="Swift Desire">
+                <div class="slide-caption">
+                    <div class="caption-title">Swift Desire Gold</div>
+                    <div class="caption-price">₹1,400 / day</div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <img src="images/swift.jpg" alt="Swift Silver">
+                <div class="slide-caption">
+                    <div class="caption-title">Swift Silver</div>
+                    <div class="caption-price">₹1,100 / day</div>
+                </div>
+            </div>
+
+        </div>
+        
+        <div class="dots-container">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <div class="section-header">Fleet Rates</div>
+        
+        <div class="fleet-row">
+            <div class="fleet-info">
+                <h3>Black Creta (Automatic)</h3>
+                <p>Knight Edition • Premium</p>
+            </div>
+            <div class="fleet-price">₹3,000</div>
+        </div>
+
+        <div class="fleet-row">
+            <div class="fleet-info">
+                <h3>Kia Carens (Manual)</h3>
+                <p>7-Seater • Family Choice</p>
+            </div>
+            <div class="fleet-price">₹2,500</div>
+        </div>
+
+        <div class="fleet-row">
+            <div class="fleet-info">
+                <h3>Swift Desire</h3>
+                <p>Sedan • Gold Dust</p>
+            </div>
+            <div class="fleet-price">₹1,400</div>
+        </div>
+
+        <div class="fleet-row">
+            <div class="fleet-info">
+                <h3>Maruti Swift</h3>
+                <p>Hatchback • Silver</p>
+            </div>
+            <div class="fleet-price">₹1,100</div>
+        </div>
+
+        <div class="section-header">"Piece of Mind" Insurance</div>
+        <div class="insurance-box" style="border-left: 4px solid var(--success-green);">
+            <div class="ins-header">
+                <span>WITH ADD-ON (+₹200)</span>
+                <span style="color:var(--success-green)">Recommended</span>
+            </div>
+            <p><span class="tick">✓</span> You pay ZERO in accidents</p>
+            <p><span class="tick">✓</span> Full Company Coverage</p>
+        </div>
+        <div class="insurance-box" style="border-left: 4px solid var(--alert-red);">
+            <div class="ins-header">
+                <span>WITHOUT ADD-ON</span>
+            </div>
+            <p><span class="cross">✗</span> You pay first ₹10,000 damages</p>
+        </div>
+
+        <div class="section-header">Important Terms</div>
+        <ul style="padding-left: 20px; font-size: 0.95rem; color: #444; margin-bottom: 20px;">
+            <li>Unlimited Kilometers</li>
+            <li>Airport Delivery & Collection Available</li>
+            <li>Customer pays Fuel & Tolls</li>
+            <li>Border crossing allowed (Inform us)</li>
+        </ul>
+
+        <a href="https://wa.me/919542442552" class="whatsapp-btn">
+            WhatsApp Now: 9542442552
+        </a>
+        <p style="text-align: center; font-size: 0.9rem; color: #666;">
+            Serving Tirupati Airport & Temple Circuit
+        </p>
+
+    </div>
+
+    <script>
+        let currentIndex = 0;
+        const slides = document.getElementById('slider');
+        const dots = document.querySelectorAll('.dot');
+        const totalSlides = 4;
+
+        // Function to move slider
+        function showSlide(index) {
+            // Loop back to start if at end
+            if (index >= totalSlides) currentIndex = 0;
+            else if (index < 0) currentIndex = totalSlides - 1;
+            else currentIndex = index;
+
+            // Move the slider container
+            slides.style.transform = `translateX(-${currentIndex * 25}%)`;
+
+            // Update dots
+            dots.forEach(dot => dot.classList.remove('active'));
+            dots[currentIndex].classList.add('active');
+        }
+
+        // Auto play every 3 seconds
+        setInterval(() => {
+            showSlide(currentIndex + 1);
+        }, 3000);
+
+        // Allow click on dots
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                showSlide(index);
+            });
+        });
+    </script>
+</body>
+</html>
