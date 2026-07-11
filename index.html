@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0a0a0c">
 <link rel="canonical" href="https://cloudcars.in/">
 <meta property="og:title" content="CloudCars.in — Premium Self-Drive Rentals, Tirupati">
-<meta property="og:description" content="Arrive like you meant it. Self-drive cars from ₹1,100/day. Airport delivery & temple circuit. WhatsApp 9542442552.">
+<meta property="og:description" content="Arrive like you meant it. Self-drive cars from ₹1,320/day. Airport delivery & temple circuit. WhatsApp 9542442552.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cloudcars.in/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -202,6 +202,7 @@ section{padding:84px 0}
   width:78%;height:auto;opacity:.5;margin-bottom:18px;
   filter:drop-shadow(0 12px 20px rgba(0,0,0,.5));
 }
+.card-pearl{--card-tint:radial-gradient(120% 100% at 50% 0%,#c6ccd6,#3a3e47 70%)}
 .card-obsidian{--card-tint:radial-gradient(120% 100% at 50% 0%,#2a2a33,#0c0c10 70%)}
 .card-sapphire{--card-tint:radial-gradient(120% 100% at 50% 0%,#1c3a6e,#0a1226 70%)}
 .card-champagne{--card-tint:radial-gradient(120% 100% at 50% 0%,#8a713a,#241c0c 70%)}
@@ -234,6 +235,16 @@ section{padding:84px 0}
 }
 .car-book:hover{background:var(--wa);color:#04140a}
 .fleet-hint{margin-top:6px;text-align:center;color:var(--mist);font-size:.72rem;letter-spacing:.24em;text-transform:uppercase}
+
+/* ============ INSURANCE NOTE ============ */
+.assure-line{
+  margin-top:28px;padding:18px 22px;text-align:center;
+  border:1px solid var(--line);border-radius:12px;
+  background:linear-gradient(160deg,rgba(212,175,55,.10),transparent 60%);
+  color:var(--mist);font-size:.95rem;
+}
+.assure-line b{color:var(--paper);font-weight:600}
+.assure-line a{color:var(--gold-soft);text-decoration:underline;text-underline-offset:3px}
 
 /* ============ SECTION BG (reused by About) ============ */
 .cover{background:linear-gradient(180deg,var(--ink) 0%,var(--ink-2) 100%)}
@@ -292,7 +303,7 @@ footer{
   .hero-ctas{flex-direction:row;max-width:none;width:auto}
   .btn{min-width:220px}
   .fleet-track{
-    display:grid;grid-template-columns:repeat(4,1fr);
+    display:grid;grid-template-columns:repeat(3,1fr);
     overflow:visible;margin:0;padding:0;
   }
   .car-card{max-width:none;flex:auto}
@@ -356,6 +367,19 @@ footer{
     <div class="fleet-track">
 
       <article class="car-card reveal">
+        <div class="car-visual card-pearl">
+          <span class="car-flag">Flagship</span>
+          <svg viewBox="0 0 240 80" fill="none" aria-hidden="true"><path d="M16 62c-5 0-8-3-8-7 0-6 4-9 11-11l13-3 14-19c3-4 8-6 14-6h76c7 0 12 2 17 6l17 15 33 6c7 1 11 4 11 10 0 5-3 9-8 9H16Z" fill="#e8ebf0" opacity=".92"/><circle cx="60" cy="62" r="12" fill="#22242a" stroke="#9aa2ae" stroke-width="3"/><circle cx="182" cy="62" r="12" fill="#22242a" stroke="#9aa2ae" stroke-width="3"/></svg>
+        </div>
+        <div class="car-body">
+          <h3 class="car-name">Toyota Innova</h3>
+          <div class="car-chips"><span class="chip">White</span><span class="chip">Captain Seats</span><span class="chip">7-Seater</span><span class="chip">Premium</span></div>
+          <div class="car-price"><strong>₹5,000</strong><span>/ day</span></div>
+          <a class="car-book" href="https://wa.me/919542442552?text=Hi%20CloudCars%2C%20I%27d%20like%20to%20book%20the%20Toyota%20Innova%20(%E2%82%B95%2C000%2Fday)." target="_blank" rel="noopener">Book the Innova</a>
+        </div>
+      </article>
+
+      <article class="car-card reveal">
         <div class="car-visual card-obsidian">
           <span class="car-flag">Featured</span>
           <svg viewBox="0 0 240 80" fill="none" aria-hidden="true"><path d="M18 62c-6 0-8-4-8-8 0-6 4-9 12-11l16-4 20-16c4-3 8-5 14-5h52c8 0 14 2 20 7l14 12 42 7c8 2 12 5 12 11 0 4-2 7-8 7H18Z" fill="#000" opacity=".85"/><circle cx="62" cy="62" r="12" fill="#0a0a0c" stroke="#3a3a44" stroke-width="3"/><circle cx="178" cy="62" r="12" fill="#0a0a0c" stroke="#3a3a44" stroke-width="3"/></svg>
@@ -363,8 +387,8 @@ footer{
         <div class="car-body">
           <h3 class="car-name">Black Creta Knight</h3>
           <div class="car-chips"><span class="chip">Automatic</span><span class="chip">Premium</span><span class="chip">5 Seats</span></div>
-          <div class="car-price"><strong>₹3,000</strong><span>/ day</span></div>
-          <a class="car-book" href="https://wa.me/919542442552?text=Hi%20CloudCars%2C%20I%27d%20like%20to%20book%20the%20Black%20Creta%20Knight%20(%E2%82%B93%2C000%2Fday)." target="_blank" rel="noopener">Book the Knight</a>
+          <div class="car-price"><strong>₹3,600</strong><span>/ day</span></div>
+          <a class="car-book" href="https://wa.me/919542442552?text=Hi%20CloudCars%2C%20I%27d%20like%20to%20book%20the%20Black%20Creta%20Knight%20(%E2%82%B93%2C600%2Fday)." target="_blank" rel="noopener">Book the Knight</a>
         </div>
       </article>
 
@@ -375,8 +399,8 @@ footer{
         <div class="car-body">
           <h3 class="car-name">Kia Carens</h3>
           <div class="car-chips"><span class="chip">7-Seater</span><span class="chip">Manual</span><span class="chip">Family</span></div>
-          <div class="car-price"><strong>₹2,500</strong><span>/ day</span></div>
-          <a class="car-book" href="https://wa.me/919542442552?text=Hi%20CloudCars%2C%20I%27d%20like%20to%20book%20the%20Kia%20Carens%20(%E2%82%B92%2C500%2Fday)." target="_blank" rel="noopener">Book the Carens</a>
+          <div class="car-price"><strong>₹3,000</strong><span>/ day</span></div>
+          <a class="car-book" href="https://wa.me/919542442552?text=Hi%20CloudCars%2C%20I%27d%20like%20to%20book%20the%20Kia%20Carens%20(%E2%82%B93%2C000%2Fday)." target="_blank" rel="noopener">Book the Carens</a>
         </div>
       </article>
 
@@ -387,8 +411,8 @@ footer{
         <div class="car-body">
           <h3 class="car-name">Swift Dzire</h3>
           <div class="car-chips"><span class="chip">Sedan</span><span class="chip">Gold Dust</span></div>
-          <div class="car-price"><strong>₹1,400</strong><span>/ day</span></div>
-          <a class="car-book" href="https://wa.me/919542442552?text=Hi%20CloudCars%2C%20I%27d%20like%20to%20book%20the%20Swift%20Dzire%20(%E2%82%B91%2C400%2Fday)." target="_blank" rel="noopener">Book the Dzire</a>
+          <div class="car-price"><strong>₹1,680</strong><span>/ day</span></div>
+          <a class="car-book" href="https://wa.me/919542442552?text=Hi%20CloudCars%2C%20I%27d%20like%20to%20book%20the%20Swift%20Dzire%20(%E2%82%B91%2C680%2Fday)." target="_blank" rel="noopener">Book the Dzire</a>
         </div>
       </article>
 
@@ -399,13 +423,14 @@ footer{
         <div class="car-body">
           <h3 class="car-name">Maruti Swift</h3>
           <div class="car-chips"><span class="chip">Hatchback</span><span class="chip">Silver</span></div>
-          <div class="car-price"><strong>₹1,100</strong><span>/ day</span></div>
-          <a class="car-book" href="https://wa.me/919542442552?text=Hi%20CloudCars%2C%20I%27d%20like%20to%20book%20the%20Maruti%20Swift%20(%E2%82%B91%2C100%2Fday)." target="_blank" rel="noopener">Book the Swift</a>
+          <div class="car-price"><strong>₹1,320</strong><span>/ day</span></div>
+          <a class="car-book" href="https://wa.me/919542442552?text=Hi%20CloudCars%2C%20I%27d%20like%20to%20book%20the%20Maruti%20Swift%20(%E2%82%B91%2C320%2Fday)." target="_blank" rel="noopener">Book the Swift</a>
         </div>
       </article>
 
     </div>
     <p class="fleet-hint">Swipe to explore →</p>
+    <p class="assure-line reveal">🛡 <b>₹200/day insurance add-on</b> = you pay <b>zero</b> in an accident. Without it, standard terms apply — see <a href="terms.html">Terms &amp; Conditions</a>.</p>
   </div>
 </section>
 
